@@ -1978,7 +1978,8 @@ const TYPE_LABELS = {
   kraft_a:'💪 Kraft A', kraft_b:'🏋️ Kraft B', kraft_manuell:'✏️ Kraft Manuell',
   longrun:'🏃 Longrun', threshold:'🔥 Threshold', interval:'⚡ Intervall', z2:'🌿 Z2',
   rennrad:'🚴 Rennrad', mtb:'🏔️ MTB', ebike:'🚴 E-Bike', wandern:'🥾 Wandern',
-  schwimmen:'🏊 Schwimmen', surfen:'🏄 Surfen', gewicht:'⚖️ Gewicht'
+  schwimmen:'🏊 Schwimmen', surfen:'🏄 Surfen', gewicht:'⚖️ Gewicht',
+  sonstige:'🏅 Sonstige'
 };
 
 function entrySummary(e) {
@@ -2148,13 +2149,13 @@ function exportKWText() {
   const RUN_TYPES  = ['longrun','threshold','interval','z2'];
   const RIDE_TYPES = ['rennrad','mtb','ebike'];
   const KRAFT_TYPES = ['kraft_a','kraft_b','kraft_manuell'];
-  const OTHER_TYPES = ['wandern','schwimmen','surfen'];
+  const OTHER_TYPES = ['wandern','schwimmen','surfen','sonstige'];
 
   const TYPE_LABEL = {
     longrun:'Longrun', threshold:'Threshold', interval:'Intervall', z2:'Z2-Lauf',
     rennrad:'Rennrad', mtb:'MTB', ebike:'E-Bike',
     kraft_a:'Kraft A', kraft_b:'Kraft B', kraft_manuell:'Kraft Manuell',
-    wandern:'Wandern', schwimmen:'Schwimmen', surfen:'Surfen', gewicht:'Gewicht'
+    wandern:'Wandern', schwimmen:'Schwimmen', surfen:'Surfen', gewicht:'Gewicht', sonstige:'Sonstige'
   };
 
   // Alle Wochen sammeln (außer gewicht-only)
@@ -2725,17 +2726,30 @@ function saveSyncUrl() {
 
 // ── STRAVA ─────────────────────────────────────────────────
 const STRAVA_TYPE_MAP = {
-  WeightTraining: {emoji:'💪', label:'Krafttraining', type:null},
-  Run:            {emoji:'🏃', label:'Lauf',          type:'z2'},
-  VirtualRun:     {emoji:'🏃', label:'Lauf (Virtual)',type:'z2'},
-  Ride:           {emoji:'🚴', label:'Rennrad',        type:'rennrad'},
-  VirtualRide:    {emoji:'🚴', label:'Indoor Rad',     type:'rennrad'},
-  MountainBikeRide:{emoji:'🏔️', label:'MTB',          type:'mtb'},
-  EBikeRide:      {emoji:'⚡', label:'E-Bike',         type:'ebike'},
-  Hike:           {emoji:'🥾', label:'Wandern',        type:'wandern'},
-  Walk:           {emoji:'🚶', label:'Spazieren',      type:'wandern'},
-  Swim:           {emoji:'🏊', label:'Schwimmen',      type:'schwimmen'},
-  Surfing:        {emoji:'🏄', label:'Surfen',          type:'surfen'},
+  WeightTraining:   {emoji:'💪', label:'Krafttraining',       type:null},
+  Run:              {emoji:'🏃', label:'Lauf',                type:'z2'},
+  VirtualRun:       {emoji:'🏃', label:'Lauf (Virtual)',      type:'z2'},
+  TrailRun:         {emoji:'🏃', label:'Trail Run',           type:'z2'},
+  Ride:             {emoji:'🚴', label:'Rennrad',             type:'rennrad'},
+  VirtualRide:      {emoji:'🚴', label:'Indoor Rad',          type:'rennrad'},
+  MountainBikeRide: {emoji:'🏔️', label:'MTB',               type:'mtb'},
+  EBikeRide:        {emoji:'⚡', label:'E-Bike',              type:'ebike'},
+  Hike:             {emoji:'🥾', label:'Wandern',             type:'wandern'},
+  Walk:             {emoji:'🚶', label:'Spazieren',           type:'wandern'},
+  Swim:             {emoji:'🏊', label:'Schwimmen',           type:'schwimmen'},
+  Surfing:          {emoji:'🏄', label:'Surfen',              type:'surfen'},
+  BackcountrySki:   {emoji:'🎿', label:'Skitour',             type:'sonstige'},
+  AlpineSki:        {emoji:'⛷️', label:'Ski Alpin',          type:'sonstige'},
+  NordicSki:        {emoji:'🎿', label:'Langlauf',            type:'sonstige'},
+  Snowboard:        {emoji:'🏂', label:'Snowboard',           type:'sonstige'},
+  Snowshoe:         {emoji:'🏔️', label:'Schneeschuh',        type:'sonstige'},
+  IceSkate:         {emoji:'⛸️', label:'Eislaufen',          type:'sonstige'},
+  RockClimbing:     {emoji:'🧗', label:'Klettern',            type:'sonstige'},
+  Rowing:           {emoji:'🚣', label:'Rudern',              type:'sonstige'},
+  StandUpPaddling:  {emoji:'🏄', label:'SUP',                 type:'sonstige'},
+  Kayaking:         {emoji:'🚣', label:'Kajak',               type:'sonstige'},
+  Yoga:             {emoji:'🧘', label:'Yoga',                type:'sonstige'},
+  Workout:          {emoji:'🏅', label:'Training',            type:'sonstige'},
 };
 
 function saveStravaOAuth() {
@@ -2799,7 +2813,7 @@ function loadStravaActivities() {
       return;
     }
     el.innerHTML = [...acts].sort((a,b) => (b.start_date_local||'').localeCompare(a.start_date_local||'')).map(a => {
-      const meta = STRAVA_TYPE_MAP[a.type] || {emoji:'🏅', label:a.type, type:null};
+      const meta = STRAVA_TYPE_MAP[a.type] || {emoji:'🏅', label:a.type, type:'sonstige'};
       const dist = a.distance > 0 ? (a.distance/1000).toFixed(1)+'km' : '';
       const mins = Math.round(a.moving_time / 60);
       const dur = mins >= 60 ? `${Math.floor(mins/60)}h${mins%60}min` : `${mins}min`;
