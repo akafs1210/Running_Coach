@@ -3165,6 +3165,7 @@ async function gistSync(callback) {
       }
       if (added > 0 || remote.planSettings) {
         save(); renderHeute(); renderPlan();
+        if (document.getElementById('tab-fortschritt')?.offsetParent !== null) renderFortschritt();
         if (added > 0) showToast(`↓ ${added} Einträge geladen`);
       }
     }
