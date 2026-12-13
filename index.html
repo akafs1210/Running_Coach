@@ -2441,7 +2441,12 @@ function renderFortschritt() {
     drawRunChart();
     drawRideChart();
     const kwSel = document.getElementById('export-kw');
-    if (kwSel && kwSel.options.length) kwSel.selectedIndex = kwSel.options.length - 1;
+    if (kwSel && kwSel.options.length) {
+      const cur = currentKW();
+      const curKey = `${cur.year}-${String(cur.week).padStart(2,'0')}`;
+      const idx = [...kwSel.options].findIndex(o => o.value === curKey);
+      kwSel.selectedIndex = idx >= 0 ? idx : kwSel.options.length - 1;
+    }
   }, 50);
 }
 
